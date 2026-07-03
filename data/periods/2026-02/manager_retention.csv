@@ -1,0 +1,4 @@
+Manager,Month,Active Clients (Start of Month),Active Clients (End of Month),Churned Clients,Reactivated Clients,Redeposit Clients,Conduct/Complaint Flags,Notes
+Lida,Feb,643,830,170,357,324,3,Active-start baseline = Jan activity
+Radin,Feb,619,765,149,295,289,0,Active-start baseline = Jan activity
+Lara,Feb,657,792,178,313,307,0,Active-start baseline = Jan activity

@@ -1,0 +1,22 @@
+schema_version: 1
+# Agent lifecycle (ARCHITECTURE v1.2 §B). Aliases only — never real names.
+# Departed agents are excluded from desk aggregates + Needs-Attention alerts
+# after end_period; their history is retained and viewable.
+agents:
+- alias: Lida
+  status: active
+  start_period: 2026-01
+- alias: Radin
+  status: active
+  start_period: 2026-01
+- alias: Lara
+  status: active
+  start_period: 2026-01
+- alias: Mahya
+  status: active
+  start_period: 2026-05
+  note: renamed from prior manager 2026-05-18
+- alias: Armin
+  status: active
+  start_period: 2026-05
+  note: renamed from prior manager 2026-05-18

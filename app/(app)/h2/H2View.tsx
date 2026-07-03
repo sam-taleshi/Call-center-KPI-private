@@ -6,6 +6,8 @@
  */
 
 import { useState } from "react";
+import { PeriodPicker, type PickerPeriod } from "@/app/(app)/_components/PeriodPicker";
+import { FreshnessChip } from "@/app/(app)/_components/FreshnessChip";
 
 interface AgentPreview {
   name: string;
@@ -33,10 +35,16 @@ export function H2View({
   agents,
   forward,
   currency,
+  periods,
+  selected,
+  freshness,
 }: {
   agents: AgentPreview[];
   forward: ForwardConfig;
   currency: string;
+  periods: PickerPeriod[];
+  selected: string;
+  freshness: { period: string; status: "preliminary" | "final"; uploaded: string | null } | null;
 }) {
   const [cap, setCap] = useState<number>(forward.capOptions[0] ?? 0.2);
   const [curve, setCurve] = useState<number>(forward.curveOptions[0] ?? 1.5);
@@ -51,14 +59,27 @@ export function H2View({
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200">
       <main className="mx-auto max-w-5xl px-6 py-8">
-        <header className="mb-4">
-          <h1 className="text-xl font-semibold text-slate-50">H2 Forward System — IN DESIGN</h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Design lab for the going-forward incentive.{" "}
-            <span className="text-slate-300">/overview remains the H1 back-pay record</span> —
-            nothing here changes it.
-          </p>
+        <header className="mb-4 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-xl font-semibold text-slate-50">H2 Forward System — IN DESIGN</h1>
+            <p className="mt-1 text-sm text-slate-400">
+              Design lab for the going-forward incentive.{" "}
+              <span className="text-slate-300">/overview remains the H1 back-pay record</span> —
+              nothing here changes it.
+            </p>
+          </div>
+          {periods.length > 0 ? <PeriodPicker periods={periods} selected={selected} /> : null}
         </header>
+
+        {freshness ? (
+          <div className="mb-4">
+            <FreshnessChip
+              period={freshness.period}
+              status={freshness.status}
+              uploaded={freshness.uploaded}
+            />
+          </div>
+        ) : null}
 
         {!forward.payoutAuthorized ? (
           <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-3">
