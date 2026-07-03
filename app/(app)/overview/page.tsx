@@ -62,14 +62,22 @@ export default function OverviewPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200">
       <main className="mx-auto max-w-5xl px-6 py-8">
-        <header className="mb-6">
-          <h1 className="text-xl font-semibold text-slate-50">
-            Retention Desk · Compensation
-          </h1>
-          <p className="mt-1 text-sm text-slate-400">
-            H1 2026 back-pay · real data (aliases) · Feb–Jun ×{bp.multiplier} ·
-            conduct 1.0 · linear {Math.round(BACKPAY_H1_SETTINGS.CEILING_PCT * 100)}%
-          </p>
+        <header className="mb-6 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-xl font-semibold text-slate-50">
+              Retention Desk · Compensation
+            </h1>
+            <p className="mt-1 text-sm text-slate-400">
+              H1 2026 back-pay · real data (aliases) · Feb–Jun ×{bp.multiplier} ·
+              conduct 1.0 · linear {Math.round(BACKPAY_H1_SETTINGS.CEILING_PCT * 100)}%
+            </p>
+          </div>
+          <a
+            href="/h2"
+            className="shrink-0 rounded-lg border border-slate-700 px-3 py-1.5 text-sm text-slate-400 transition hover:border-slate-500 hover:text-slate-200"
+          >
+            H2 Forward (in design) →
+          </a>
         </header>
 
         {/* PROVISIONAL banner — impossible to miss */}

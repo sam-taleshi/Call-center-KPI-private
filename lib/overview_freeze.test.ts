@@ -16,9 +16,11 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
+// Hashes updated 2026-07-03: deliberate amendment — added /h2 nav link.
+// Any future /overview change requires this same explicit process.
 const FROZEN: Record<string, string> = {
   "app/(app)/overview/page.tsx":
-    "fae672fccecc6b19c14cd5895aa7db7cf92f1a9c7e9eb8a36737be97d89a741c",
+    "229342f3f9601d13dee4373154b13caa0f255c2242aa770865150a6eeaf03ea2",
   "app/(app)/overview/ModeToggle.tsx":
     "f61f2a99be409045db7efe0ebcef98374909dc0846edc3d3d02a7dda23483efa",
 };
