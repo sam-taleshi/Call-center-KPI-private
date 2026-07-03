@@ -1,0 +1,28 @@
+schema_version: 1
+# H1 BACK-PAY targets (SOT §5). PLACEHOLDER targets (150k/50) BY DESIGN: they
+# saturate pillars A/C so scores sit near ceiling — deliberate for a one-time
+# catch-up, not evidence of maxing out. Linear bonus, Service Activity
+# redistributed. Frozen. Must map bit-identically to BACKPAY_H1_SETTINGS.
+label: 2026-H1
+frozen: true
+target_capital: 150000
+target_engage: 50
+target_activity: 100
+target_activity_pending_live_feed: true
+ceiling_pct: 0.15
+cap_pct: 0.20
+floor: 60
+curve_p: 1.5
+weights:
+  capital: 40
+  retention: 30
+  engagement: 15
+  activity: 15
+mode: backpay_linear
+redistribute_service_activity: true
+status: UNAPPROVED
+payout_authorized: false
+concentration_cap_enabled: false
+conc_cap_pct: 0.25
+risk_flag_threshold: -0.5
+conduct_pipeline_enabled: false

@@ -1,0 +1,28 @@
+schema_version: 1
+# H2 FORWARD targets (SOT §3), recalibrated from the trio's real Jan–Jun
+# distribution so pillars A/C actually discriminate. Progressive bonus. All
+# score-affecting H2 flags default OFF until authorized. Frozen per quarter.
+# Must map bit-identically to DEFAULT_ENGINE_SETTINGS.
+label: 2026-H2
+frozen: true
+target_capital: 270000
+target_engage: 600
+target_activity: 100
+target_activity_pending_live_feed: true
+ceiling_pct: 0.15
+cap_pct: 0.20
+floor: 60
+curve_p: 1.5
+weights:
+  capital: 40
+  retention: 30
+  engagement: 15
+  activity: 15
+mode: forward_progressive
+redistribute_service_activity: true
+status: UNAPPROVED
+payout_authorized: false
+concentration_cap_enabled: false
+conc_cap_pct: 0.25
+risk_flag_threshold: -0.5
+conduct_pipeline_enabled: false

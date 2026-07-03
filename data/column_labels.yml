@@ -1,0 +1,64 @@
+schema_version: 1
+# Drilldown translation layer (ARCHITECTURE v1.2 §D). Every raw CSV column key
+# (normalized: lowercased, non-alphanumeric runs -> "_") maps to a plain-language
+# label + one-sentence definition, so raw-input views never show a machine key.
+# The column-label completeness test asserts EVERY key emitted by the loader has
+# an entry here — add a row before adding a column.
+labels:
+- key: manager
+  label: Manager
+  definition: The account manager's stage alias (never a real name).
+- key: month
+  label: Month
+  definition: The calendar month the row covers (Jan–Jun for H1).
+- key: total_deposit_usd
+  label: Total Deposit (USD)
+  definition: All client money paid in during the month, before any withdrawals.
+- key: total_withdrawal_usd
+  label: Total Withdrawal (USD)
+  definition: All client money paid out during the month.
+- key: ib_withdrawal_usd
+  label: IB Withdrawal (USD)
+  definition: Introducing-broker commission withdrawals, excluded from retained capital.
+- key: net_deposit_usd
+  label: Net Deposit (USD)
+  definition: Money kept for clients this month — deposits minus withdrawals. This feeds the Retained Capital pillar.
+- key: total_pnl_usd
+  label: Client PNL (USD)
+  definition: Clients' net profit or loss for the month (context only — negative means clients are down).
+- key: note
+  label: Note
+  definition: A short free-text note on the row (PII-guarded).
+- key: active_clients_start_of_month
+  label: Active Clients (Start of Month)
+  definition: How many funded clients were active at the first day of the month.
+- key: active_clients_end_of_month
+  label: Active Clients (End of Month)
+  definition: How many funded clients were still active at month-end. This feeds the Client Retention pillar.
+- key: churned_clients
+  label: Churned Clients
+  definition: Clients who stopped being active during the month.
+- key: reactivated_clients
+  label: Reactivated Clients
+  definition: Previously dormant clients who became active again this month.
+- key: redeposit_clients
+  label: Redeposit Clients
+  definition: Existing clients who topped up with a fresh deposit this month.
+- key: conduct_complaint_flags
+  label: Conduct / Complaint Flags
+  definition: Count of logged flags. Agent-misconduct flags gate the score; client-platform complaints never do (SOT §10).
+- key: notes
+  label: Notes
+  definition: A short free-text note on the row (PII-guarded).
+- key: manager_alias
+  label: Manager
+  definition: The account manager's stage alias the adjustment applies to.
+- key: amount_usd
+  label: Adjustment Amount (USD)
+  definition: A signed dollar correction (negative for a chargeback or reversal) applied to the current open period's retained capital.
+- key: origin_period
+  label: Origin Period
+  definition: The already-closed month the adjustment traces back to (must exist and be final).
+- key: reason_code
+  label: Reason
+  definition: Why the adjustment exists — chargeback, reversal, correction, or other.

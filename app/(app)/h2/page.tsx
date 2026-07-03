@@ -1,17 +1,15 @@
 /**
- * /h2 — the H2 design lab (NEW route; reachable by direct URL only, no link from
- * /overview). Reads the SAME engine + config as /overview but renders the
- * forward-looking H2 views. /overview is FROZEN and untouched.
- *
- * Default state: progressive PREVIEW (payout_authorized=false) applied to the H1
- * scores; concentration + conduct feeds are absent, so those sections show their
- * "no feed yet" state and the SOT §8 preconditions note stays visible.
+ * /h2 — the H2 design lab. Now fed by the DATA SPINE (period folders + targets
+ * YAML) instead of the fixed H1 loader — same numbers (bit-identical), new data
+ * path. The progressive PREVIEW still runs on the H1 trio's avg scores (§8
+ * precondition 1: real H2 needs recalibrated live data). /overview is untouched.
  */
 
 import { computeBackPay } from "@/lib/engine/score";
-import { readH1Data } from "@/lib/ingest/h1";
+import { loadScoredH1Inputs } from "@/lib/spine/loader";
+import { loadTargets } from "@/lib/spine/config";
+import { getAvailablePeriods, latestPeriod } from "@/lib/spine/periods";
 import {
-  BACKPAY_H1_SETTINGS,
   BACKPAY_MONTHS_MULTIPLIER,
   CAP_PCT_OPTIONS,
   CURVE_P_OPTIONS,
@@ -19,10 +17,15 @@ import {
 } from "@/lib/config/defaults";
 import { H2View } from "./H2View";
 
-export default function H2Page() {
-  // Available scored data = the H1 trio. Their avg scores feed the progressive
-  // PREVIEW (illustrative — real H2 needs recalibrated live data, §8 precondition 1).
-  const bp = computeBackPay(readH1Data(), BACKPAY_H1_SETTINGS, {
+export const dynamic = "force-dynamic";
+
+export default function H2Page({
+  searchParams,
+}: {
+  searchParams: { period?: string };
+}) {
+  // Available scored data = the H1 trio, loaded from the period structure.
+  const bp = computeBackPay(loadScoredH1Inputs(), loadTargets("2026-H1"), {
     multiplier: BACKPAY_MONTHS_MULTIPLIER,
   });
 
@@ -44,6 +47,34 @@ export default function H2Page() {
     targetEngage: H2_FORWARD_SETTINGS.TARGET_ENGAGE,
   };
 
+  const periods = getAvailablePeriods();
+  const latest = latestPeriod() ?? "";
+  const selected = periods.find((p) => p.period === searchParams.period)?.period ?? latest;
+  const selectedMeta = periods.find((p) => p.period === selected);
+  const pickerPeriods = periods.map((p) => ({
+    period: p.period,
+    status: p.status,
+    annotated: p.annotation !== null,
+    annotationLabel: p.annotation?.label ?? null,
+  }));
+
   const currency = process.env.NEXT_PUBLIC_CURRENCY ?? "USD";
-  return <H2View agents={agents} forward={forward} currency={currency} />;
+  return (
+    <H2View
+      agents={agents}
+      forward={forward}
+      currency={currency}
+      periods={pickerPeriods}
+      selected={selected}
+      freshness={
+        selectedMeta
+          ? {
+              period: selectedMeta.period,
+              status: selectedMeta.status,
+              uploaded: selectedMeta.meta.uploaded,
+            }
+          : null
+      }
+    />
+  );
 }

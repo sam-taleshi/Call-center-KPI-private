@@ -1,0 +1,10 @@
+schema_version: 1
+# Systemic-event + context notes attached to a period. Rendered wherever that
+# month appears (PeriodPicker marker + tooltip). A period gaining a v2 corrected
+# file REQUIRES a matching annotation entry (kind: correction) — the loader errors
+# loudly otherwise (ARCHITECTURE v1.1 §E).
+annotations:
+- period: 2026-03
+  kind: systemic_event
+  label: March 2026 — desk-wide survival drop
+  note: "All three managers' month-end active-client survival fell to about 36% in the same month, then recovered the next month. This is treated as a desk-wide event (a data-definition change, a mass-dormancy sweep, or a platform incident) rather than individual underperformance. It is left in and unadjusted so the scores read as honest — the sub-100 March scores reflect a real but shared dip, not a punishment. Root cause is pending confirmation (SOT §6)."

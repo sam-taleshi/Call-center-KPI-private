@@ -19,5 +19,7 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
+      - name: Validate data (merge gate — schema, aliases, PII, golden regression)
+        run: npm run validate:data
       - name: Test (engine acceptance tests must stay green)
         run: npm test
